@@ -9,7 +9,12 @@ st.set_page_config(
     layout="wide"
 )
 
-model = joblib.load("online_shopping_knn_model.pkl")
+import os
+
+model = joblib.load(
+    os.path.join(os.path.dirname(__file__),
+    "online_shopping_knn_model.pkl")
+)
 
 st.title("🛒 Online Shopping Purchase Prediction")
 st.write("Predict customer purchase intent using KNN Machine Learning.")
